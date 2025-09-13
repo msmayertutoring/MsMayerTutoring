@@ -1,0 +1,622 @@
+import React from "react";
+import { motion } from "framer-motion";
+import {
+  BookOpen,
+  Calculator,
+  PenTool,
+  Star,
+  CheckCircle2,
+  Calendar,
+  Phone,
+  Mail,
+  MapPin,
+  Clock,
+  ArrowRight,
+} from "lucide-react";
+
+// --- Utility components ---
+const Container = ({ children }) => (
+  <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">{children}</div>
+);
+
+const Badge = ({ children }) => (
+  <span className="inline-flex items-center rounded-full bg-indigo-50 px-3 py-1 text-xs font-medium text-indigo-700 ring-1 ring-inset ring-indigo-200">
+    {children}
+  </span>
+);
+
+const Button = ({ as = "button", href, children, variant = "primary", className = "", ...props }) => {
+  const base =
+    "inline-flex items-center justify-center gap-2 rounded-2xl px-5 py-3 text-sm font-semibold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 disabled:opacity-50 disabled:cursor-not-allowed";
+  const styles =
+    variant === "primary"
+      ? "bg-indigo-600 text-white hover:bg-indigo-700 shadow-sm hover:shadow"
+      : variant === "ghost"
+      ? "bg-transparent text-indigo-700 hover:bg-indigo-50"
+      : "bg-white text-gray-900 ring-1 ring-gray-200 hover:bg-gray-50";
+  const Comp = href ? "a" : as;
+  return (
+    <Comp href={href} className={`${base} ${styles} ${className}`} {...props}>
+      {children}
+    </Comp>
+  );
+};
+
+const SectionTitle = ({ eyebrow, title, subtitle }) => (
+  <div className="mx-auto mb-10 max-w-3xl text-center">
+    {eyebrow && (
+      <div className="mb-3">
+        <Badge>{eyebrow}</Badge>
+      </div>
+    )}
+    <h2 className="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">{title}</h2>
+    {subtitle && <p className="mt-3 text-lg text-gray-600">{subtitle}</p>}
+  </div>
+);
+
+const Card = ({ children, className = "" }) => (
+  <div className={`rounded-2xl border border-gray-200 bg-white p-6 shadow-sm ${className}`}>{children}</div>
+);
+
+const Feature = ({ icon: Icon, title, children }) => (
+  <div className="flex gap-4">
+    <div className="mt-1 rounded-xl bg-indigo-50 p-2 text-indigo-700 ring-1 ring-inset ring-indigo-100">
+      <Icon className="h-5 w-5" />
+    </div>
+    <div>
+      <h4 className="font-semibold text-gray-900">{title}</h4>
+      <p className="mt-1 text-sm text-gray-600">{children}</p>
+    </div>
+  </div>
+);
+
+// --- Main site ---
+export default function MsMayerTutoringSite() {
+  return (
+    <div className="min-h-screen scroll-smooth bg-gradient-to-b from-white to-indigo-50/30 text-gray-900">
+      <Header />
+      <main>
+        <Hero />
+        <Programs />
+        <WhyUs />
+        <Pricing />
+        <ScheduleCTA />
+        <Testimonials />
+        <FAQ />
+        <Contact />
+      </main>
+      <Footer />
+    </div>
+  );
+}
+
+// --- Header ---
+function Header() {
+  const nav = [
+    { label: "Home", href: "#home" },
+    { label: "Programs", href: "#programs" },
+    { label: "Pricing", href: "#pricing" },
+    { label: "Testimonials", href: "#testimonials" },
+    { label: "FAQ", href: "#faq" },
+    { label: "Contact", href: "#contact" },
+  ];
+  return (
+    <header className="sticky top-0 z-50 w-full border-b border-indigo-100/70 bg-white/80 backdrop-blur">
+      <Container>
+        <div className="flex h-16 items-center justify-between">
+          <a href="#home" className="flex items-center gap-3">
+            <div className="grid h-9 w-9 place-items-center rounded-2xl bg-indigo-600 text-white shadow-sm">
+              <BookOpen className="h-5 w-5" />
+            </div>
+            <div className="leading-tight">
+              <div className="text-sm font-bold">Ms. Mayer Tutoring</div>
+              <div className="text-xs text-gray-500">Math • English • Study Skills</div>
+            </div>
+          </a>
+          <nav className="hidden items-center gap-6 md:flex">
+            {nav.map((n) => (
+              <a key={n.href} href={n.href} className="text-sm text-gray-700 transition-colors hover:text-indigo-700">
+                {n.label}
+              </a>
+            ))}
+          </nav>
+          <div className="flex items-center gap-2">
+            <Button href="#contact" className="hidden md:inline-flex">
+              Book a Free Consultation <Calendar className="h-4 w-4" />
+            </Button>
+            <Button href="tel:+10000000000" variant="ghost" className="px-3">
+              <Phone className="h-5 w-5" />
+              <span className="sr-only">Call</span>
+            </Button>
+          </div>
+        </div>
+      </Container>
+    </header>
+  );
+}
+
+// --- Hero ---
+function Hero() {
+  return (
+    <section id="home" className="relative overflow-hidden">
+      <Container>
+        <div className="grid grid-cols-1 items-center gap-10 py-16 md:grid-cols-2 md:py-24">
+          <div>
+            <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
+              <Badge>Personalized tutoring that actually clicks</Badge>
+              <h1 className="mt-4 text-4xl font-extrabold tracking-tight text-gray-900 sm:text-5xl">
+                Build confidence in <span className="text-indigo-600">Math</span> & <span className="text-indigo-600">English</span>
+              </h1>
+              <p className="mt-4 text-lg text-gray-600">
+                One-to-one and small-group lessons for Grades 4–12. Clear explanations,
+                structured practice, and encouraging feedback—online or in person.
+              </p>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <Button href="#contact">
+                  Book a Free Consultation <ArrowRight className="h-4 w-4" />
+                </Button>
+                <Button href="#programs" variant="secondary">
+                  Explore Programs
+                </Button>
+              </div>
+              <div className="mt-6 flex flex-wrap items-center gap-4 text-sm text-gray-600">
+                <span className="inline-flex items-center gap-1"><Star className="h-4 w-4 fill-yellow-400 text-yellow-400"/> 5‑star parent feedback</span>
+                <span className="inline-flex items-center gap-1"><Clock className="h-4 w-4"/> Flexible scheduling</span>
+                <span className="inline-flex items-center gap-1"><MapPin className="h-4 w-4"/> Your city or online</span>
+              </div>
+            </motion.div>
+          </div>
+          <div className="relative">
+            <motion.div initial={{ opacity: 0, scale: 0.98 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.6, delay: 0.1 }}>
+              <div className="relative rounded-3xl border border-indigo-100 bg-white p-4 shadow-xl">
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  <Card>
+                    <div className="flex items-start gap-3">
+                      <div className="rounded-xl bg-indigo-600/10 p-2 text-indigo-700">
+                        <Calculator className="h-5 w-5" />
+                      </div>
+                      <div>
+                        <h3 className="font-semibold">Math Foundations</h3>
+                        <p className="mt-1 text-sm text-gray-600">Fractions to Calculus—skills that stick.</p>
+                      </div>
+                    </div>
+                  </Card>
+                  <Card>
+                    <div className="flex items-start gap-3">
+                      <div className="rounded-xl bg-indigo-600/10 p-2 text-indigo-700">
+                        <PenTool className="h-5 w-5" />
+                      </div>
+                      <div>
+                        <h3 className="font-semibold">English & Writing</h3>
+                        <p className="mt-1 text-sm text-gray-600">Reading strategies, grammar, essay mastery.</p>
+                      </div>
+                    </div>
+                  </Card>
+                  <Card className="sm:col-span-2">
+                    <div className="flex items-start gap-3">
+                      <div className="rounded-xl bg-indigo-600/10 p-2 text-indigo-700">
+                        <BookOpen className="h-5 w-5" />
+                      </div>
+                      <div>
+                        <h3 className="font-semibold">Study Skills & Test Prep</h3>
+                        <p className="mt-1 text-sm text-gray-600">Organization, note‑taking, EQAO, OSSLT, SAT/ACT.</p>
+                      </div>
+                    </div>
+                  </Card>
+                </div>
+              </div>
+            </motion.div>
+          </div>
+        </div>
+      </Container>
+    </section>
+  );
+}
+
+// --- Programs ---
+function Programs() {
+  const items = [
+    {
+      icon: Calculator,
+      title: "Math Tutoring",
+      desc:
+        "From fractions and algebra to functions and calculus. We use visual models, worked examples, and targeted practice to build durable understanding.",
+      bullets: ["Grades 4–12", "Homework help & enrichment", "Test prep: EQAO, SAT"]
+    },
+    {
+      icon: PenTool,
+      title: "English & Writing",
+      desc:
+        "Boost comprehension, vocabulary, and writing craft. We scaffold essays, analyze texts, and practice clear, organized expression.",
+      bullets: ["Reading strategies", "Grammar & mechanics", "OSSLT, AP Lang skills"]
+    },
+    {
+      icon: BookOpen,
+      title: "Study Skills",
+      desc:
+        "Time management, note‑taking, and exam strategies. Build confidence with systems that make school feel manageable.",
+      bullets: ["Executive function", "Planner & routines", "Project planning"]
+    },
+  ];
+
+  return (
+    <section id="programs" className="py-16 sm:py-20">
+      <Container>
+        <SectionTitle
+          eyebrow="Programs"
+          title="Targeted support that meets students where they are"
+          subtitle="We tailor every lesson to current coursework and long‑term goals."
+        />
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+          {items.map((it) => (
+            <Card key={it.title}>
+              <div className="flex items-start gap-3">
+                <div className="rounded-xl bg-indigo-600/10 p-2 text-indigo-700">
+                  <it.icon className="h-5 w-5" />
+                </div>
+                <div>
+                  <h3 className="text-lg font-semibold">{it.title}</h3>
+                  <p className="mt-2 text-sm text-gray-600">{it.desc}</p>
+                </div>
+              </div>
+              <ul className="mt-4 space-y-2">
+                {it.bullets.map((b) => (
+                  <li key={b} className="flex items-start gap-2 text-sm text-gray-700">
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 text-indigo-600" />
+                    <span>{b}</span>
+                  </li>
+                ))}
+              </ul>
+            </Card>
+          ))}
+        </div>
+      </Container>
+    </section>
+  );
+}
+
+// --- Why Us ---
+function WhyUs() {
+  const points = [
+    {
+      title: "Experienced, certified teacher",
+      text: "Clear, patient explanations and proven strategies for different learning styles.",
+    },
+    {
+      title: "Personalized learning plans",
+      text: "We start with a quick assessment and set goals with families each term.",
+    },
+    {
+      title: "Small groups or 1:1",
+      text: "Choose the format that fits your student, schedule, and budget.",
+    },
+    {
+      title: "Transparent progress",
+      text: "Brief updates after each session, with next‑steps and targeted practice.",
+    },
+  ];
+  return (
+    <section className="bg-white py-16 sm:py-20">
+      <Container>
+        <div className="grid grid-cols-1 items-center gap-10 md:grid-cols-2">
+          <div>
+            <SectionTitle
+              eyebrow="Why families choose us"
+              title="Support that builds skills and confidence"
+              subtitle="We combine high‑impact teaching moves with warm encouragement."
+            />
+            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+              {points.map((p) => (
+                <Feature key={p.title} icon={CheckCircle2} title={p.title}>
+                  {p.text}
+                </Feature>
+              ))}
+            </div>
+          </div>
+          <div>
+            <Card className="p-0">
+              <div className="rounded-2xl bg-gradient-to-br from-indigo-600 to-indigo-500 p-6 text-white">
+                <h3 className="text-xl font-semibold">Free 20‑minute consult</h3>
+                <p className="mt-2 text-sm text-indigo-100">
+                  Meet Ms. Mayer, talk goals, and get a mini‑plan for your student.
+                </p>
+                <div className="mt-4">
+                  <a href="#contact" className="inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2 font-semibold text-indigo-700 shadow-sm transition-colors hover:bg-indigo-50">
+                    Book now <Calendar className="h-4 w-4" />
+                  </a>
+                </div>
+              </div>
+            </Card>
+          </div>
+        </div>
+      </Container>
+    </section>
+  );
+}
+
+// --- Pricing ---
+function Pricing() {
+  const plans = [
+    {
+      name: "1:1 Tutoring",
+      price: "$65",
+      unit: "/hour",
+      features: ["Fully personalized", "Parent updates each session", "Homework help & enrichment"],
+      highlight: true,
+    },
+    {
+      name: "Small Group (2–3)",
+      price: "$45",
+      unit: "/student/hr",
+      features: ["Lower cost, same quality", "Collaborative practice", "Great for review units"],
+    },
+    {
+      name: "Online Package",
+      price: "$240",
+      unit: "/month",
+      features: ["Weekly 60‑min session", "Messaging support", "Custom practice sets"],
+    },
+  ];
+
+  return (
+    <section id="pricing" className="py-16 sm:py-20">
+      <Container>
+        <SectionTitle
+          eyebrow="Pricing"
+          title="Simple, flexible options"
+          subtitle="Pay per session or choose a monthly plan. No long‑term contracts."
+        />
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+          {plans.map((p) => (
+            <Card key={p.name} className={p.highlight ? "ring-2 ring-indigo-600" : ""}>
+              <div className="flex items-baseline justify-between">
+                <h3 className="text-lg font-semibold">{p.name}</h3>
+                {p.highlight && <Badge>Most popular</Badge>}
+              </div>
+              <div className="mt-4 flex items-end gap-1">
+                <div className="text-3xl font-bold">{p.price}</div>
+                <div className="pb-1 text-sm text-gray-600">{p.unit}</div>
+              </div>
+              <ul className="mt-4 space-y-2">
+                {p.features.map((f) => (
+                  <li key={f} className="flex items-start gap-2 text-sm text-gray-700">
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 text-indigo-600" />
+                    <span>{f}</span>
+                  </li>
+                ))}
+              </ul>
+              <Button href="#contact" className="mt-6 w-full">Get started</Button>
+            </Card>
+          ))}
+        </div>
+        <p className="mt-4 text-center text-sm text-gray-500">
+          In‑person sessions may include a small travel fee depending on location.
+        </p>
+      </Container>
+    </section>
+  );
+}
+
+// --- Schedule CTA ---
+function ScheduleCTA() {
+  return (
+    <section className="py-16">
+      <Container>
+        <div className="overflow-hidden rounded-3xl border border-indigo-200 bg-gradient-to-br from-indigo-600 to-indigo-500 p-8 text-white shadow">
+          <div className="grid grid-cols-1 items-center gap-6 md:grid-cols-3">
+            <div className="md:col-span-2">
+              <h3 className="text-2xl font-semibold">Let’s map out a plan for your student</h3>
+              <p className="mt-1 text-indigo-100">Book a free 20‑minute consultation with Ms. Mayer.</p>
+            </div>
+            <div className="flex justify-start md:justify-end">
+              <Button href="#contact" variant="secondary" className="bg-white text-indigo-700 hover:bg-indigo-50">
+                Schedule now <Calendar className="h-4 w-4" />
+              </Button>
+            </div>
+          </div>
+        </div>
+      </Container>
+    </section>
+  );
+}
+
+// --- Testimonials ---
+function Testimonials() {
+  const quotes = [
+    {
+      name: "A. Patel (Grade 8 parent)",
+      text: "My son finally enjoys math. His test scores and confidence both jumped after just a few sessions.",
+    },
+    {
+      name: "L. Chen (Grade 10 parent)",
+      text: "The essay support was a game changer. Clear outlines, strong thesis statements, and less stress!",
+    },
+    {
+      name: "S. Rivera (Grade 6 parent)",
+      text: "We love the weekly updates and specific practice suggestions. Highly recommend Ms. Mayer.",
+    },
+  ];
+  return (
+    <section id="testimonials" className="bg-white py-16 sm:py-20">
+      <Container>
+        <SectionTitle eyebrow="Results" title="Parents say it best" />
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+          {quotes.map((q) => (
+            <Card key={q.name}>
+              <div className="flex items-center gap-1 text-yellow-500" aria-hidden>
+                {Array.from({ length: 5 }).map((_, i) => (
+                  <Star key={i} className="h-4 w-4 fill-current" />
+                ))}
+              </div>
+              <p className="mt-3 text-gray-700">“{q.text}”</p>
+              <div className="mt-4 text-sm font-semibold text-gray-900">{q.name}</div>
+            </Card>
+          ))}
+        </div>
+      </Container>
+    </section>
+  );
+}
+
+// --- FAQ ---
+function FAQ() {
+  const faqs = [
+    {
+      q: "Where do sessions happen?",
+      a: "Online via Zoom or in person at the local library / your home (depending on availability).",
+    },
+    {
+      q: "How does billing work?",
+      a: "Pay per session or monthly. We accept e‑transfer and major cards. No long‑term contracts.",
+    },
+    {
+      q: "Do you assign homework?",
+      a: "Optional targeted practice is provided when helpful. We keep it short and focused.",
+    },
+    {
+      q: "Can you coordinate with my student’s teacher?",
+      a: "Yes—if you’d like, we’ll align tutoring with classroom units and assessments.",
+    },
+  ];
+  return (
+    <section id="faq" className="py-16 sm:py-20">
+      <Container>
+        <SectionTitle eyebrow="FAQ" title="Common questions" />
+        <div className="mx-auto max-w-3xl divide-y divide-gray-200 rounded-2xl border border-gray-200 bg-white">
+          {faqs.map((f, i) => (
+            <details key={f.q} className="group">
+              <summary className="flex cursor-pointer list-none items-center justify-between px-6 py-4 font-medium text-gray-900 hover:bg-gray-50">
+                {f.q}
+                <span className="text-gray-400 transition-transform group-open:rotate-180">▾</span>
+              </summary>
+              <div className="px-6 pb-4 text-gray-600">{f.a}</div>
+              {i < faqs.length - 1 && <div className="mx-6 border-t border-gray-200" />}
+            </details>
+          ))}
+        </div>
+      </Container>
+    </section>
+  );
+}
+
+// --- Contact ---
+function Contact() {
+  return (
+    <section id="contact" className="bg-white py-16 sm:py-20">
+      <Container>
+        <div className="grid grid-cols-1 gap-10 md:grid-cols-2">
+          <div>
+            <SectionTitle
+              eyebrow="Contact"
+              title="Let’s chat about your student"
+              subtitle="Share a few details and we’ll get back to you within 1 business day."
+            />
+            <div className="space-y-4 text-sm text-gray-700">
+              <p className="flex items-center gap-2"><Phone className="h-4 w-4"/> <a href="tel:+1-000-000-0000" className="hover:text-indigo-700">(000) 000‑0000</a></p>
+              <p className="flex items-center gap-2"><Mail className="h-4 w-4"/> <a href="mailto:hello@msmayer tutoring" className="hover:text-indigo-700">hello@msmayertutoring.com</a></p>
+              <p className="flex items-center gap-2"><MapPin className="h-4 w-4"/> Your City, ON (In‑person & online)</p>
+              <p className="flex items-center gap-2"><Clock className="h-4 w-4"/> Mon–Fri 3–8pm, Sat 10am–2pm</p>
+            </div>
+          </div>
+          <Card>
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                const form = e.currentTarget;
+                const data = new FormData(form);
+                const subject = encodeURIComponent("Tutoring inquiry – Ms. Mayer");
+                const body = encodeURIComponent(
+                  `Parent/Guardian: ${data.get("name")}\nEmail: ${data.get("email")}\nPhone: ${data.get("phone")}\nStudent Grade: ${data.get("grade")}\nSubject: ${data.get("subject")}\nMessage: ${data.get("message")}`
+                );
+                window.location.href = `mailto:hello@msmayertutoring.com?subject=${subject}&body=${body}`;
+              }}
+              className="space-y-4"
+            >
+              <div>
+                <label className="mb-1 block text-sm font-medium text-gray-700">Parent/Guardian Name</label>
+                <input name="name" required className="w-full rounded-xl border border-gray-300 px-3 py-2 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200" />
+              </div>
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div>
+                  <label className="mb-1 block text-sm font-medium text-gray-700">Email</label>
+                  <input type="email" name="email" required className="w-full rounded-xl border border-gray-300 px-3 py-2 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200" />
+                </div>
+                <div>
+                  <label className="mb-1 block text-sm font-medium text-gray-700">Phone</label>
+                  <input type="tel" name="phone" className="w-full rounded-xl border border-gray-300 px-3 py-2 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200" />
+                </div>
+              </div>
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div>
+                  <label className="mb-1 block text-sm font-medium text-gray-700">Student Grade</label>
+                  <select name="grade" className="w-full rounded-xl border border-gray-300 bg-white px-3 py-2 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200">
+                    {Array.from({ length: 9 }).map((_, i) => (
+                      <option key={i} value={`Grade ${i + 4}`}>{`Grade ${i + 4}`}</option>
+                    ))}
+                    <option value="Other">Other</option>
+                  </select>
+                </div>
+                <div>
+                  <label className="mb-1 block text-sm font-medium text-gray-700">Subject</label>
+                  <select name="subject" className="w-full rounded-xl border border-gray-300 bg-white px-3 py-2 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200">
+                    <option>Math</option>
+                    <option>English</option>
+                    <option>Both</option>
+                    <option>Study Skills</option>
+                  </select>
+                </div>
+              </div>
+              <div>
+                <label className="mb-1 block text-sm font-medium text-gray-700">Message</label>
+                <textarea name="message" rows={4} className="w-full rounded-xl border border-gray-300 px-3 py-2 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200" placeholder="Tell us about your goals…" />
+              </div>
+              <Button as="button" type="submit" className="w-full">Send inquiry</Button>
+              <p className="text-center text-xs text-gray-500">By submitting, you agree to be contacted about tutoring services.</p>
+            </form>
+          </Card>
+        </div>
+      </Container>
+    </section>
+  );
+}
+
+// --- Footer ---
+function Footer() {
+  return (
+    <footer className="border-t border-gray-200 bg-white py-10">
+      <Container>
+        <div className="grid grid-cols-1 gap-8 sm:grid-cols-3">
+          <div>
+            <div className="flex items-center gap-3">
+              <div className="grid h-9 w-9 place-items-center rounded-2xl bg-indigo-600 text-white shadow-sm">
+                <BookOpen className="h-5 w-5" />
+              </div>
+              <div className="text-sm font-bold">Ms. Mayer Tutoring</div>
+            </div>
+            <p className="mt-3 text-sm text-gray-600">Helping students grow skills and confidence in math, English, and study strategies.</p>
+          </div>
+          <div>
+            <div className="text-sm font-semibold text-gray-900">Quick Links</div>
+            <ul className="mt-3 space-y-2 text-sm text-gray-600">
+              <li><a href="#programs" className="hover:text-indigo-700">Programs</a></li>
+              <li><a href="#pricing" className="hover:text-indigo-700">Pricing</a></li>
+              <li><a href="#faq" className="hover:text-indigo-700">FAQ</a></li>
+              <li><a href="#contact" className="hover:text-indigo-700">Contact</a></li>
+            </ul>
+          </div>
+          <div>
+            <div className="text-sm font-semibold text-gray-900">Contact</div>
+            <ul className="mt-3 space-y-2 text-sm text-gray-600">
+              <li className="flex items-center gap-2"><Phone className="h-4 w-4"/> (000) 000‑0000</li>
+              <li className="flex items-center gap-2"><Mail className="h-4 w-4"/> hello@msmayertutoring.com</li>
+              <li className="flex items-center gap-2"><MapPin className="h-4 w-4"/> Your City, ON</li>
+            </ul>
+          </div>
+        </div>
+        <div className="mt-8 border-t border-gray-200 pt-6 text-xs text-gray-500">
+          © {new Date().getFullYear()} Ms. Mayer Tutoring. All rights reserved.
+        </div>
+      </Container>
+    </footer>
+  );
+}
